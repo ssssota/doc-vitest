@@ -1,7 +1,7 @@
 {
 	"type": "module",
 	"scripts": {
-		"test": "pnpm -r test",
+		"test": "pnpm build && pnpm -r test",
 		"fmt": "biome check --write .",
 		"check": "pnpm -r run check && biome check .",
 		"build": "pnpm -r run build",

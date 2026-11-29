@@ -3,16 +3,17 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"test": "node test.js",
+		"test": "node --test runner-tests.js && node test.js && node markdown-sourcemap.js",
 		"test:wasm": "node parser-wasm.js && node parser-wasm.js --without-wasm",
-		"vitest": "vitest --ui",
-		"inspect": "serve .vite-inspect"
+		"vitest": "vitest",
+		"inspect": "vitest --ui --watch --mode inspect"
 	},
 	"devDependencies": {
-		"serve": "^14.2.4",
-		"vite-plugin-doctest": "workspace:*",
-		"vite-plugin-inspect": "^12.0.2",
+		"@vitejs/devtools": "^0.7.6",
+		"@vitejs/devtools-vite": "^0.7.6",
+		"@vitest/ui": "5.0.5",
 		"vite": "catalog:",
+		"vite-plugin-doctest": "workspace:*",
 		"vitest": "catalog:"
 	}
 }
