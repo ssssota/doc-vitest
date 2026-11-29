@@ -7,7 +7,7 @@ pnpm test
 ```
 
 This builds the plugin, runs its unit tests, and checks the integration fixtures,
-the test runner's failure handling, and Markdown failure locations.
+the test runner's failure handling, and failure locations for Markdown and JSDoc doctests.
 
 ## Inspect doctest transformations
 

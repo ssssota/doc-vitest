@@ -58,6 +58,18 @@ const fixtures = {
 		"expect(value).toBe(2);",
 		"```",
 	].join("\r"),
+	"jsdoc.ts": [
+		"export class Calculator {",
+		"  /**",
+		"   * @example 足し算 😀",
+		"   * ```ts @import.meta.vitest",
+		"   * const total: number = new Calculator().add(1, 2);",
+		"   * expect(total).toBe(4);",
+		"   * ```",
+		"   */",
+		"  add(a: number, b: number) { return a + b; }",
+		"}",
+	].join("\r\n"),
 };
 
 const directory = await mkdtemp(join(tmpdir(), "doctest-sourcemap-"));
@@ -71,7 +83,7 @@ try {
 		`import { doctest } from ${JSON.stringify(import.meta.resolve("vite-plugin-doctest"))};
 export default {
   plugins: [doctest({ markdown: { preamble: 'import path from "node:path";\\n\\n' } })],
-  test: { include: [], includeSource: ['*.md'], maxWorkers: 1 },
+  test: { include: [], includeSource: ['*.md', '*.ts'], maxWorkers: 1 },
 };`,
 	);
 	const cli = fileURLToPath(
@@ -86,17 +98,17 @@ export default {
 	const output = stripVTControlCharacters(`${result.stdout}\n${result.stderr}`);
 	assert.ifError(result.error);
 	assert.equal(result.status, 1, output);
-	assert.match(output, /Tests\s+6 failed \| 1 passed \(7\)/);
+	assert.match(output, /Tests\s+7 failed \| 1 passed \(8\)/);
 	for (const [filename, source] of Object.entries(fixtures)) {
 		for (const [index, line] of source.split(/\r\n?|\n/).entries()) {
-			if (!line.trimStart().startsWith("expect(")) continue;
+			if (!/^\s*(?:\* )?expect\(/.test(line)) continue;
 			assert.ok(
 				output.includes(`${filename}:${index + 1}:`),
 				`Expected the failing assertion at ${filename}:${index + 1}\n${output}`,
 			);
 		}
 	}
-	console.log("Markdown failure locations verified (6 assertions in 5 files)");
+	console.log("Doctest failure locations verified (7 assertions in 6 files)");
 } finally {
 	await rm(directory, { recursive: true, force: true });
 }

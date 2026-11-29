@@ -35,12 +35,14 @@ async function loadParser(): Promise<BatchParser> {
 	}
 }
 
-export async function extractExamples(items: BatchItem[]): Promise<string[]> {
+export async function extractExamples(
+	items: (BatchItem & { start: number })[],
+) {
 	parser ??= loadParser();
 	const parseBatch = await parser;
 	const jsDocs = parseBatch(items);
 	try {
-		return jsDocs.asts.flatMap((jsDoc) =>
+		return jsDocs.asts.flatMap((jsDoc, index) =>
 			(jsDoc?.tags ?? []).flatMap((tag) => {
 				if (!(tag instanceof RemoteJsdocTag)) return [];
 				const name = tag.tag;
@@ -49,7 +51,20 @@ export async function extractExamples(items: BatchItem[]): Promise<string[]> {
 				}
 				// descriptionText() treats the opening code fence as a tag name value.
 				// rawBody retains the complete example, including code indentation.
-				return tag.rawBody == null ? [] : [tag.rawBody];
+				const body = tag.rawBody;
+				if (body == null) return [];
+				const bodyStart = tag.body?.range[0];
+				// The decoder's ranges are UTF-8 byte offsets relative to the comment.
+				const prefix =
+					bodyStart === undefined
+						? null
+						: tag.sourceFile.sliceSourceText(tag.rootIndex, 0, bodyStart);
+				return [
+					{
+						body,
+						start: prefix === null ? null : items[index].start + prefix.length,
+					},
+				];
 			}),
 		);
 	} finally {

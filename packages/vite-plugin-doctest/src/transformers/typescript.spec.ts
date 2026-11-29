@@ -1,3 +1,4 @@
+import { decode } from "@jridgewell/sourcemap-codec";
 import { expect, it } from "vitest";
 import { transform } from "./typescript";
 
@@ -245,6 +246,50 @@ it("should extract multiple examples and blocks in source order", async () => {
 	expect(generated).toContain("expect(2).toBe(2);");
 	expect(generated).toContain("expect(3).toBe(3);");
 });
+
+it.each(["\n", "\r\n"])(
+	"should map repeated JSDoc code to its own line and column with %j line endings",
+	async (newline) => {
+		const assertion = 'const text = "😀"; expect(text).toBe("");';
+		const sourceLines = [
+			'const caption = "日本語😀";',
+			"/**",
+			" * 同じテストを複数回実行します。😀",
+			" * @example",
+			" * ```ts",
+			` * ${assertion}`,
+			" * ```",
+			" *",
+			" * ```ts @import.meta.vitest",
+			" *",
+			` *   ${assertion}  `,
+			" * ```",
+			" * @example ```ts @import.meta.vitest",
+			`\t *\t${assertion}`,
+			" * ```",
+			" */",
+			"export const value = caption;",
+		];
+		const source = sourceLines.join(newline) + newline;
+		const result = await transform(source, "example.ts");
+		if (typeof result === "string") throw new Error("Missing doctests");
+		const mappings = decode(result.map.mappings);
+		const generatedLines = result.code.split("\n");
+		const actual = generatedLines.flatMap((line, index) => {
+			const column = line.indexOf("expect(text)");
+			if (index < sourceLines.length || column < 0) return [];
+			return [
+				mappings[index]
+					?.find(([generated]) => generated === column)
+					?.slice(2, 4),
+			];
+		});
+		expect(actual).toEqual(
+			[10, 13].map((line) => [line, sourceLines[line].indexOf("expect(text)")]),
+		);
+		expect(result.map.sourcesContent).toEqual([source]);
+	},
+);
 
 it("should keep lines starting with @ inside a code fence", async () => {
 	const body = "@decorate\nclass Example {}\nexpect(Example).toBeDefined();";

@@ -1,3 +1,4 @@
+import { decode } from "@jridgewell/sourcemap-codec";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 beforeEach(() => {
@@ -65,6 +66,11 @@ it("should fall back to real WASM, initialize once, and free each result", async
 				`import.meta.vitest.test("${i === 0 ? "one" : "two"}.ts#0", async () => {\nexpect(挨拶).toBe("こんにちは😀");`,
 			),
 		});
+		if (typeof result === "string") throw new Error("Missing doctests");
+		const line = result.code
+			.split("\n")
+			.findIndex((line) => line.startsWith("expect("));
+		expect(decode(result.map.mappings)[line]?.[0]).toEqual([0, 0, 4, 3]);
 	}
 	expect(initWasm).toHaveBeenCalledTimes(1);
 	expect(parseBatch).toHaveBeenCalledTimes(2);

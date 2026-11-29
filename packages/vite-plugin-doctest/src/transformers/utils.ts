@@ -27,17 +27,16 @@ export const vitestExports = [
 type TestCode = {
 	name?: string;
 	code: string;
+	lineOffset: number;
 };
 
 export function extractCode(md: string): TestCode[] {
-	const matched = md.match(/```.+?\n.+?\n```/gs);
-	if (matched == null) return [];
-	return matched.flatMap((suggestion) => {
-		const matched = suggestion.match(/```(.+?)\n(.+?)\n```/s) ?? [];
-		const [, lang, code] = matched;
-		if (!code) throw new Error("Unexpected blank code block");
-		if (lang == null || !lang.includes("@import.meta.vitest")) return [];
+	return Array.from(md.matchAll(/```(.+?)\n(.+?)\n```/gs)).flatMap((match) => {
+		const [, lang, code] = match;
+		if (!lang.includes("@import.meta.vitest")) return [];
 		const name = lang.split(":", 2)[1]?.trim();
-		return { name, code };
+		const start = match.index + 3 + lang.length + 1;
+		const lineOffset = md.slice(0, start).split("\n").length - 1;
+		return { name, code, lineOffset };
 	});
 }
