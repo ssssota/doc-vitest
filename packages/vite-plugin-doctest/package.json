@@ -49,6 +49,7 @@
 		}
 	},
 	"devDependencies": {
+		"@jridgewell/sourcemap-codec": "^1.6.0",
 		"@ox-jsdoc/wasm": "0.0.19",
 		"@types/node": "^26.6.5",
 		"magic-string": "^1.4.3",

@@ -1,15 +1,20 @@
 import { doctest } from "vite-plugin-doctest";
-import Inspect from "vite-plugin-inspect";
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({
-	plugins: [
-		Inspect({ build: true, outputDir: ".vite-inspect" }),
-		doctest({ markdown: { preamble: 'import { sub } from "./sub";\n' } }),
-	],
-	test: {
-		includeSource: ["./src/**/*.[jt]s", "./src/**/*.md"],
-		reporters: ["json"],
-		outputFile: { json: "test-results.json" },
-	},
+export default defineConfig(({ mode }) => {
+	const isInspect = mode === "inspect";
+	return {
+		// Node doctests run in SSR; the client environment has no test modules.
+		devtools: isInspect ? { environments: ["ssr"] } : false,
+		plugins: [
+			doctest({ markdown: { preamble: 'import { sub } from "./sub";\n' } }),
+		],
+		test: {
+			// DevTools records transform hooks, which a warm filesystem cache skips.
+			fsModuleCache: isInspect ? false : undefined,
+			includeSource: ["./src/**/*.[jt]s", "./src/**/*.md"],
+			reporters: isInspect ? ["default"] : ["json"],
+			outputFile: { json: "test-results.json" },
+		},
+	};
 });
