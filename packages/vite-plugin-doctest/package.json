@@ -39,7 +39,7 @@
 	},
 	"homepage": "https://github.com/ssssota/doc-vitest#readme",
 	"peerDependencies": {
-		"@ox-jsdoc/wasm": "0.0.19",
+		"@ox-jsdoc/wasm": "0.1.1",
 		"vite": ">=8.0.0",
 		"vitest": ">=4.1.0"
 	},
@@ -50,7 +50,7 @@
 	},
 	"devDependencies": {
 		"@jridgewell/sourcemap-codec": "^1.6.0",
-		"@ox-jsdoc/wasm": "0.0.19",
+		"@ox-jsdoc/wasm": "0.1.1",
 		"@types/node": "^26.6.5",
 		"magic-string": "^1.4.3",
 		"remark-parse": "^11.0.0",
@@ -61,8 +61,8 @@
 		"vitest": "catalog:"
 	},
 	"dependencies": {
-		"@ox-jsdoc/decoder": "0.0.19",
-		"ox-jsdoc": "0.0.19",
-		"oxc-parser": "0.154.0"
+		"@ox-jsdoc/decoder": "0.1.1",
+		"ox-jsdoc": "0.1.1",
+		"oxc-parser": "0.160.0"
 	}
 }

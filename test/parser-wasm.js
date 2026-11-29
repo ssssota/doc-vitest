@@ -39,7 +39,7 @@ const source = [
 
 if (withoutWasm) {
 	await assert.rejects(plugin.transform(source, "example.ts"), {
-		message: /npm install --save-dev @ox-jsdoc\/wasm@0\.0\.19/,
+		message: /npm install --save-dev @ox-jsdoc\/wasm@0\.1\.1/,
 	});
 } else {
 	const result = await plugin.transform(source, "example.ts");
