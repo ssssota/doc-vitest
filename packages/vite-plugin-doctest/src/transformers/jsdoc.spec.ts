@@ -112,7 +112,7 @@ it("should explain how to install the missing optional peer and retain both caus
 	const { extractExamples } = await import("./jsdoc");
 	await expect(extractExamples([])).rejects.toMatchObject({
 		message: expect.stringContaining(
-			"npm install --save-dev @ox-jsdoc/wasm@0.0.19",
+			"npm install --save-dev @ox-jsdoc/wasm@0.1.1",
 		),
 		cause: expect.objectContaining({
 			errors: [

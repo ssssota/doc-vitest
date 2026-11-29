@@ -28,7 +28,7 @@ async function loadParser(): Promise<BatchParser> {
 			throw new Error(
 				"Unable to load the ox-jsdoc native or WASM parser. " +
 					"On platforms without native bindings, install the optional peer dependency: " +
-					"npm install --save-dev @ox-jsdoc/wasm@0.0.19",
+					"npm install --save-dev @ox-jsdoc/wasm@0.1.1",
 				{ cause: new AggregateError([nativeError, wasmError]) },
 			);
 		}
