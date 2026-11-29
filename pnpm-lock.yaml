@@ -191,8 +191,8 @@ importers:
         specifier: 0.0.19
         version: 0.0.19
       ox-jsdoc:
-        specifier: 0.0.19
-        version: 0.0.19
+        specifier: 0.1.1
+        version: 0.1.1
       oxc-parser:
         specifier: 0.154.0
         version: 0.154.0
@@ -684,33 +684,37 @@ packages:
     resolution: {integrity: sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw==}
     engines: {node: '>=20'}
 
-  '@ox-jsdoc/binding-darwin-arm64@0.0.19':
-    resolution: {integrity: sha512-D8+rxpv3Gn4/URbcDlmupwbrwIHPPhdpagn6TGF7xYRS5up2F47qRlmuhzUAwXMXQdem+DX3Y/qumvXL2qPknQ==}
+  '@ox-jsdoc/binding-darwin-arm64@0.1.1':
+    resolution: {integrity: sha512-jwFZlHOjRBUvONQBoY6NaxVUfSV/8p21xfn/27qwWH7FHIRGqfwvG++Bpu5jvzn6yJeKpB/zyrZ9tnHT0Xfp2A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@ox-jsdoc/binding-darwin-x64@0.0.19':
-    resolution: {integrity: sha512-tgAkOjXmgO0K5Nbkaj+4qy7uIPCwJZ0Xbz6gVOmW6hUwqaI7poJMgD5tZRl4ybXI7zXODRzmNCtbL4T5esqqeg==}
+  '@ox-jsdoc/binding-darwin-x64@0.1.1':
+    resolution: {integrity: sha512-nZR+QjNsZ7YIRBzGR/T99HrJTfh3ITkKr3O8BYR+izCoT6fcsUw7LTpw+9Ez06uUqAijDB+S+Qkob30p9PWl5Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@ox-jsdoc/binding-linux-x64-gnu@0.0.19':
-    resolution: {integrity: sha512-tl9HPda0h5sLdgTrG9twWeIH9i3ZH99BSSeV2MAwKNhvKNhXETqOsaagd8hv7hEwlKDlhUqX31Wi/HbrcfjiZA==}
+  '@ox-jsdoc/binding-linux-x64-gnu@0.1.1':
+    resolution: {integrity: sha512-shW8RzkJwWnbUxEwyoho569Yo7laVxLYea4vHTsWBT+Rq+l9nhp3UJirSL8Dt1Yhilz9nrNB4tYIJwLe+Vkhqw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@ox-jsdoc/binding-win32-x64-msvc@0.0.19':
-    resolution: {integrity: sha512-RAo3j9QiKMsIRu6u0kxTQ5nHHL85IwZtevOrkT6VMrxPB6ySB/+PYOD+fkNoDJtO/8owjCrgZnIzeUG4UrmcRw==}
+  '@ox-jsdoc/binding-win32-x64-msvc@0.1.1':
+    resolution: {integrity: sha512-x1Yh4vWB8IQlmGeMcgVzds9gVNO5jC0AwX5x3SisR0i3rvRl/rVphCMT6UsKL12X8/WBbrhZzp1TjYFVO4BzWw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
 
   '@ox-jsdoc/decoder@0.0.19':
     resolution: {integrity: sha512-Npp1ac1LGivgDkjYXkKdQQqMWpiD4dCqcbtvdH4DzXVlLIQqLG85RbvTVW8NcyRrhQE5YvQ3V/AWfYOhtJlfKA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
+  '@ox-jsdoc/decoder@0.1.1':
+    resolution: {integrity: sha512-/SCD6FujjA17xeCzpiBhbAOLVDNy+z1mD3+73sy8ABW2cs5DzjHjp40jSBQsjL4663BV/NP4bZ39lUbgsaDl6A==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   '@ox-jsdoc/wasm@0.0.19':
@@ -1610,8 +1614,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ox-jsdoc@0.0.19:
-    resolution: {integrity: sha512-+sjVUc6iJnqaAKwjSshudNcQ6hOOAxhLMAskj85KeIlfPXmhGvxpF/PlVhu4nhxizOIQgQHatWmm2Pwra3ro6A==}
+  ox-jsdoc@0.1.1:
+    resolution: {integrity: sha512-LfIep3KePnlTgrWKp9DTySHcy7jb0JfZC4Tap5DpFZJKfSQv/7QYqujw4u0XTqz5QwgGcU3g522Hq1vjApGjzA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   oxc-parser@0.154.0:
@@ -2321,19 +2325,21 @@ snapshots:
       '@modelcontextprotocol/core': 2.3.1
       zod: 4.6.7
 
-  '@ox-jsdoc/binding-darwin-arm64@0.0.19':
+  '@ox-jsdoc/binding-darwin-arm64@0.1.1':
     optional: true
 
-  '@ox-jsdoc/binding-darwin-x64@0.0.19':
+  '@ox-jsdoc/binding-darwin-x64@0.1.1':
     optional: true
 
-  '@ox-jsdoc/binding-linux-x64-gnu@0.0.19':
+  '@ox-jsdoc/binding-linux-x64-gnu@0.1.1':
     optional: true
 
-  '@ox-jsdoc/binding-win32-x64-msvc@0.0.19':
+  '@ox-jsdoc/binding-win32-x64-msvc@0.1.1':
     optional: true
 
   '@ox-jsdoc/decoder@0.0.19': {}
+
+  '@ox-jsdoc/decoder@0.1.1': {}
 
   '@ox-jsdoc/wasm@0.0.19':
     dependencies:
@@ -2400,8 +2406,7 @@ snapshots:
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
-  '@polka/url@1.0.0-next.28':
-    optional: true
+  '@polka/url@1.0.0-next.28': {}
 
   '@quansync/fs@1.1.0':
     dependencies:
@@ -2611,7 +2616,6 @@ snapshots:
   '@vitest/pretty-format@5.0.5':
     dependencies:
       tinyrainbow: 3.2.0
-    optional: true
 
   '@vitest/spy@5.0.5': {}
 
@@ -2624,14 +2628,12 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.0
       vitest: 5.0.5(@types/node@26.6.5)(@vitest/ui@5.0.5)(vite@8.3.4)
-    optional: true
 
   '@vitest/utils@5.0.5':
     dependencies:
       '@vitest/pretty-format': 5.0.5
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
-    optional: true
 
   '@yuku-core/binding-android-arm64@0.19.0':
     optional: true
@@ -2687,8 +2689,7 @@ snapshots:
 
   confbox@0.3.1: {}
 
-  convert-source-map@2.0.0:
-    optional: true
+  convert-source-map@2.0.0: {}
 
   cross-spawn@7.0.6:
     dependencies:
@@ -2805,11 +2806,9 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.3:
-    optional: true
+  fflate@0.8.3: {}
 
-  flatted@3.4.4:
-    optional: true
+  flatted@3.4.4: {}
 
   fsevents@2.3.3:
     optional: true
@@ -3077,8 +3076,7 @@ snapshots:
       pkg-types: 1.3.1
       ufo: 1.6.4
 
-  mrmime@2.0.1:
-    optional: true
+  mrmime@2.0.1: {}
 
   ms@2.1.3: {}
 
@@ -3088,14 +3086,14 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ox-jsdoc@0.0.19:
+  ox-jsdoc@0.1.1:
     dependencies:
-      '@ox-jsdoc/decoder': 0.0.19
+      '@ox-jsdoc/decoder': 0.1.1
     optionalDependencies:
-      '@ox-jsdoc/binding-darwin-arm64': 0.0.19
-      '@ox-jsdoc/binding-darwin-x64': 0.0.19
-      '@ox-jsdoc/binding-linux-x64-gnu': 0.0.19
-      '@ox-jsdoc/binding-win32-x64-msvc': 0.0.19
+      '@ox-jsdoc/binding-darwin-arm64': 0.1.1
+      '@ox-jsdoc/binding-darwin-x64': 0.1.1
+      '@ox-jsdoc/binding-linux-x64-gnu': 0.1.1
+      '@ox-jsdoc/binding-win32-x64-msvc': 0.1.1
 
   oxc-parser@0.154.0:
     dependencies:
@@ -3220,7 +3218,6 @@ snapshots:
       '@polka/url': 1.0.0-next.28
       mrmime: 2.0.1
       totalist: 3.0.1
-    optional: true
 
   sisteransi@1.0.5: {}
 
@@ -3244,11 +3241,9 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tinyrainbow@3.2.0:
-    optional: true
+  tinyrainbow@3.2.0: {}
 
-  totalist@3.0.1:
-    optional: true
+  totalist@3.0.1: {}
 
   tree-kill@1.2.2: {}
 
