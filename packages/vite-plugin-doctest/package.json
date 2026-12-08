@@ -63,6 +63,6 @@
 	"dependencies": {
 		"@ox-jsdoc/decoder": "0.1.1",
 		"ox-jsdoc": "0.1.1",
-		"oxc-parser": "0.160.0"
+		"oxc-parser": "0.162.0"
 	}
 }
