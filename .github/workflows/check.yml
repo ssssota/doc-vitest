@@ -25,8 +25,7 @@ jobs:
     steps:
       - run: git config --global core.autocrlf false && git config --global core.eol lf
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.8.0
-      - run: pnpm install --frozen-lockfile
+      - uses: $/.github/actions/setup
       - run: pnpm test
       - run: pnpm --filter test test:wasm
       - run: pnpm check
