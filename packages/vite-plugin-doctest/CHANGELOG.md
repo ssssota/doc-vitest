@@ -1,5 +1,15 @@
 # vite-plugin-doctest
 
+## 3.0.1
+
+### Patch Changes
+
+- [`5acaf75`](https://github.com/ssssota/doc-vitest/commit/5acaf7561bab51a2beda1975c44e4d5d039ce0a9) Thanks [@ssssota](https://github.com/ssssota)! - Map failures in JavaScript and TypeScript JSDoc doctests back to the original lines and columns within their comments.
+
+- [#176](https://github.com/ssssota/doc-vitest/pull/176) [`c3649c7`](https://github.com/ssssota/doc-vitest/commit/c3649c7953b9020b29136d65c702d53d7631d0cb) Thanks [@ssssota](https://github.com/ssssota)! - Preserve compiler source maps for Markdown doctests so failures point to the original assertion, including multiline blocks, TypeScript transformations, and indented fences.
+  
+  Support empty fenced blocks, fences that end at EOF, and Markdown with CR line endings.
+
 ## 3.0.0
 
 ### Major Changes
