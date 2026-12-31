@@ -18,14 +18,14 @@ jobs:
           - macos-15-intel
           - windows-latest
           - windows-11-arm
-        node-version: [24, 26]
+        node-version: ['24.24.0', '26.15.1']
     runs-on: ${{ matrix.os }}
+    env:
+      MISE_NODE_VERSION: ${{ matrix.node-version }}
     steps:
       - run: git config --global core.autocrlf false && git config --global core.eol lf
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-        with:
-          node-version: ${{ matrix.node-version }}
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: pnpm test
       - run: pnpm --filter test test:wasm
       - run: pnpm check

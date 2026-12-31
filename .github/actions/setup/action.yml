@@ -1,18 +1,9 @@
 name: Setup environment
 description: Setup environment for the project
 
-inputs:
-  node-version:
-    description: Node.js version
-    default: lts/*
-
 runs:
   using: 'composite'
   steps:
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v7
-      with:
-        node-version: ${{ inputs.node-version }}
-        cache: 'pnpm'
-    - run: corepack enable && pnpm install
+    - uses: jdx/mise-action@v5.8.0
+    - run: pnpm i --frozen-lockfile
       shell: bash
