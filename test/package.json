@@ -9,9 +9,9 @@
 		"inspect": "vitest --ui --watch --mode inspect"
 	},
 	"devDependencies": {
-		"@vitejs/devtools": "^0.7.6",
-		"@vitejs/devtools-vite": "^0.7.6",
-		"@vitest/ui": "5.0.5",
+		"@vitejs/devtools": "^0.9.3",
+		"@vitejs/devtools-vite": "^0.9.3",
+		"@vitest/ui": "5.1.2",
 		"vite": "catalog:",
 		"vite-plugin-doctest": "workspace:*",
 		"vitest": "catalog:"

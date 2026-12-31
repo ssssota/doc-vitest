@@ -15,10 +15,11 @@ jobs:
       pull-requests: write # to create pull request (changesets/action)
       id-token: write # to publish
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.8.0
+      - run: pnpm install --frozen-lockfile
       - name: Create Release Pull Request or Publish to npm
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           publish-script: pnpm release
           version-script: pnpm bump
