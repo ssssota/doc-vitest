@@ -4,6 +4,6 @@ description: Setup environment for the project
 runs:
   using: 'composite'
   steps:
-    - uses: jdx/mise-action@v5.8.0
+    - uses: jdx/mise-action@v5.9.0
     - run: pnpm i --frozen-lockfile
       shell: bash
